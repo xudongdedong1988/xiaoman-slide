@@ -1,6 +1,6 @@
 {
   "url": "https://xiaoman-slide.xudongdedong.workers.dev/",
-  "date": "2026-12-17T08:26:36.604Z",
+  "date": "2026-12-17T08:42:38.822Z",
   "checks": [
     {
       "file": "engine.js",
@@ -11,8 +11,8 @@
     {
       "file": "index.html",
       "status": 200,
-      "bytes": 9588,
-      "sha256": "6f56fcada56f7592f458806bc0ad0246fa26095d017298fb7f6802f9230d4e9c"
+      "bytes": 10147,
+      "sha256": "1416e3f01039c6022f4c91c3611888b38af037f0120276f68dd74573147d6074"
     },
     {
       "file": "persistence.js",

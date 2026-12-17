@@ -146,7 +146,7 @@ try {
   note('暂停后换尺寸','保留 3×3 最好成绩，切换后回到 3×3 新局');
   // 重新打开 4×4，确认残局、计时与撤销都真实存在。
   await tap('.size-button[data-size="4"]');const first4=(await gameState()).board;const found4=['left','right','up','down'].map(d=>movable(first4,d,4)[0]).find(Boolean);assert.ok(found4);
-  await evaluate(`document.querySelector('.tile[data-origin="${found4.from}"]').scrollIntoView({block:'center'})`);
+  await evaluate(`document.querySelector('.tile[data-origin="${found4.from}"]').scrollIntoView({block:'center',behavior:'instant'})`);
   await tap(`.tile[data-origin="${found4.from}"]`);four=await gameState();assert.equal(four.step,1);assert.equal(four.undo,true);await pause(350);
   await call('Page.reload');await pause(280);four=await gameState();if(four.size.includes('is-paused'))await click('pause');four=await gameState();assert.equal(four.step,1);assert.equal(four.undo,true);
   await click('undo');assert.deepEqual((await gameState()).board,first4);assert.equal((await gameState()).step,0);assert.equal((await gameState()).best,'—');

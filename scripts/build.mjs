@@ -26,8 +26,12 @@ export async function build({quiet=false}={}) {
   for(const rel of files) {
     const target=resolve(root,'dist',rel);
     await mkdir(dirname(target),{recursive:true});
-    const content=await readFile(resolve(root,rel));
+    const content=rel==='index.html' ? Buffer.from(prod) : await readFile(resolve(root,rel));
     await writeFile(resolve(root,'dist',rel),content);
   }
+  const built=await readFile(resolve(root,'dist','index.html'),'utf8');
+  if(built.includes('__SOURCE_REPOSITORY__')) throw new Error('构建后仍残留仓库链接占位符。');
+  if(/^https:\/\/github\.com\/[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+$/.test(repository)
+    && !built.includes(`id="source-link" rel="noopener" href="${repository}"`)) throw new Error('构建后源码链接未写入。');
 }
 if(resolve(process.argv[1]??'')===fileURLToPath(import.meta.url)) await build();

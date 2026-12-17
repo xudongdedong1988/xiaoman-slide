@@ -4,10 +4,9 @@
 
 ## 一句话状态
 
-**已经可以在公网玩了：**[https://xiaoman-slide.xudongdedong.workers.dev/](https://xiaoman-slide.xudongdedong.workers.dev/)。
-代码、项目 brief、规则、测试与证据都在这个目录，已提交到本地 Git 仓库的 `main` 分支。
+**已完成并公开。** 在线试玩：[https://xiaoman-slide.xudongdedong.workers.dev/](https://xiaoman-slide.xudongdedong.workers.dev/)；源码仓库：[https://github.com/xudongdedong1988/xiaoman-slide](https://github.com/xudongdedong1988/xiaoman-slide)。
 
-**尚未完成的是“公开 GitHub 仓库”。** 这台电脑没有 GitHub 写入身份（没有 `gh`、没有 `GH_TOKEN`、没有 HTTPS/SSH 登录）；系统要求我操作 Chrome 时，授权请求超时。不能把本地目录说成已经公开的 GitHub 项目。等你登录或授权 GitHub 后，可以继续这一步（见第 5 节）。
+代码、项目 brief、规则、测试与证据都在这个目录。用户通过 GitHub 设备登录授权后，公开仓库由 `publish-github.mjs` 创建并推送 `main`；构建产物的页脚与 README 已指向该仓库，并重新部署到同一个线上地址。
 
 ## 1. 规划：从“大而全”收成一局就懂
 
@@ -61,7 +60,7 @@
 
 - 静态构建：`npm run build` → 清理并生成 `dist/`（6 个文件）。
 - 托管：Cloudflare Workers 静态资源，Worker 名 **xiaoman-slide**，账户子域 xudongdedong（不需要后端 Worker）。
-- 命令：`wrangler deploy`；最近一次部署版本 ID `460899ce-5842-4a73-9c23-e8f1440a7af0`。
+- 命令：`wrangler deploy`；最近一次部署版本 ID `b4320772-b327-41f0-8346-f8ac9e021363`。
 - 线上地址：[https://xiaoman-slide.xudongdedong.workers.dev/](https://xiaoman-slide.xudongdedong.workers.dev/)
 - 本地证据：[deployment.json](evidence/deployment.json)、[public-response.json](evidence/public-response.json)、[anonymous.json](evidence/anonymous.json)。
 - 隐私：站点不向后台发送游戏数据；没有统计、cookie、外链字体。`localStorage` 只在同源有效，清除本站数据会清掉残局与最好成绩。
@@ -75,26 +74,15 @@ wrangler deploy
 npm run test:deployment && node tests/anonymous.mjs
 ```
 
-## 5. 唯一未完成项：公开 GitHub 仓库
+## 5. 公开 GitHub 仓库：已完成
 
-**没有创建，也没有推送。** 证据：
+2026-12-17，用户在 GitHub 设备登录页面输入一次性验证码并授权后：
 
-- 环境没有 `GH_TOKEN`/`GITHUB_TOKEN`、`gh` 命令或已配置的 `credential.helper`；`git credential fill` 没有返回用户名/密码；`ssh -T git@github.com` 返回 `Permission denied (publickey)`。
-- 尝试通过桌面自动化查看 Chrome 的 GitHub 登录状态时，系统对“访问 Google Chrome”的授权请求超时，没有得到访问许可；因此没有继续碰浏览器账号。
-- 因此现在只有**本地 Git 仓库（main）**，网页已经真实部署，但“公开仓库地址”没有可报告的 URL，不能声称完成。
+- 公开仓库已创建：[xudongdedong1988/xiaoman-slide](https://github.com/xudongdedong1988/xiaoman-slide)。
+- `origin` 指向该仓库，`main` 已推送并设置上游；本地 `main` 与 `origin/main` 一致。
+- `.release/repository.txt` 保存仓库地址；随后构建清掉了占位链接，线上页脚“开源项目”与 README 都指向真实仓库。
+- 授权只用于这一次创建/推送，令牌只存在于执行进程的内存环境，不写入磁盘或 remote URL；没有把用户密码或令牌写入文件。
 
-**你可以怎么接上（任选其一）：**
+授权前确实连续三轮检查都没有凭据（无 `GITHUB_TOKEN`/`GH_TOKEN`、无 `gh`、Git 无 HTTPS/SSH 登录，Chrome 桌面授权超时），所以当时无法完成；用户随后回复“可以继续”并处理了设备码 `71D7-67CB`，问题才被解除。相关发布辅助是 [scripts/publish-github.mjs](../scripts/publish-github.mjs)（`npm run publish:github`）。
 
-我另外把授权后的步骤写成 [scripts/publish-github.mjs](../scripts/publish-github.mjs)（`npm run publish:github`）。它只在环境变量里读取 `GITHUB_TOKEN`，通过 GitHub API 创建**公开**仓库、推送已验证的 `main`、写入 `.release/repository.txt`、重新构建并部署，不覆盖同名仓库，也不把令牌写进 remote URL 或任何文件。没有令牌时它只输出提示并以状态 2 退出，未改动仓库和站点。
-
-1. 在浏览器登录 GitHub 后告诉我“可以继续了”；我把本地 `main` 推到公开仓库 `xiaoman-slide`，再把线上页脚“开源项目”的链接替换为仓库地址并重新部署。
-2. 你也可以自己创建：GitHub → New repository → 名称 `xiaoman-slide` → **Public** → 不勾选 README。然后在这个目录运行下两行（把 `<你的用户名>` 换成 GitHub 用户名）：
-
-   ```sh
-   git remote add origin https://github.com/<你的用户名>/xiaoman-slide.git
-   git push -u origin main
-   ```
-
-   推送成功后把仓库地址写进 `.release/repository.txt`，再 `npm run build && wrangler deploy`，线上页脚就能指向真实仓库。
-
-除仓库发布外，你原来“从规划、执行到部署，有完整 brief 和成果”的目标已经有可打开、可试玩、可复核的产物；这项 GitHub 步骤一旦有可用的登录身份即可接着完成。
+至此，规划、实现、测试、公开源码仓库和线上部署这条链路已经完整。

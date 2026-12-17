@@ -1,20 +1,20 @@
 {
   "url": "https://xiaoman-slide.xudongdedong.workers.dev/",
-  "date": "2026-12-17T08:26:42.693Z",
+  "date": "2026-12-17T08:42:42.686Z",
   "checks": [
     {
       "check": "公网匿名手机浏览器加载完整界面",
       "detail": {
         "board": [
+          6,
+          5,
+          0,
           3,
           1,
           7,
-          8,
-          6,
           2,
-          5,
-          4,
-          0
+          8,
+          4
         ],
         "steps": 0,
         "title": "小满 · 数字华容道",
