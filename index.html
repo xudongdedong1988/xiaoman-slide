@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eddf">
+  <meta name="description" content="小满数字华容道：把 1 到 8 排整齐，需要几步？点开就能玩的数字滑块游戏，不注册、不上传成绩。">
+  <title>小满 · 数字华容道</title>
+  <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#play">跳到游戏棋盘</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="小满 · 首页"><span class="brand-mark" aria-hidden="true">满</span><span>小满<span class="brand-dot"> · </span>方格集</span></a>
+    <div class="header-note"><span class="status-dot" aria-hidden="true"></span><span>一个小游戏，不着急</span><span class="edition">册子 001</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-title">
+        <p class="eyebrow">数字华容道 <span class="eyebrow-line" aria-hidden="true"></span> <span lang="en">A LITTLE PUZZLE, AT YOUR PACE</span></p>
+        <h1 id="page-title">把顺序，<br>一点点<span class="brush">挪回来<i aria-hidden="true">。</i></span></h1>
+      </div>
+      <div class="intro-copy">
+        <p>把数字从小到大排好，<br>让最后一格留空。</p>
+        <div class="quick-tips" aria-label="玩法速览"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>方向键，或者点一格里空位相邻的数字</span></div>
+      </div>
+    </section>
+
+    <section class="game-layout" id="play" aria-label="数字华容道游戏">
+      <div class="board-column">
+        <div class="board-topline">
+          <div class="size-switch" role="group" aria-label="选择棋盘大小">
+            <button type="button" class="size-button" data-size="3" aria-pressed="true"><span class="size-prefix">轻玩</span> 3 × 3</button>
+            <button type="button" class="size-button" data-size="4" aria-pressed="false"><span class="size-prefix">多试</span> 4 × 4</button>
+          </div>
+          <p class="local-note"><span aria-hidden="true">⌂</span> 进度与最好成绩只存本机</p>
+        </div>
+        <div class="tray" id="tray">
+          <div class="tray-top">
+            <span class="tray-number"><span class="live-dot" aria-hidden="true"></span> 本局 <span id="round-label">#01</span></span>
+            <p class="tray-hint" id="round-hint">按照数字顺序排好，最后一格留空</p>
+            <button type="button" class="quiet-help" id="refresh-help"><span aria-hidden="true">?</span> 玩法</button>
+          </div>
+          <div class="board-wrap">
+            <div class="board-shadow" aria-hidden="true"></div>
+            <div class="board" id="board" role="group" aria-label="3 × 3 数字华容道棋盘，拖动可以滑动数字"></div>
+            <div class="tray-stamp" aria-hidden="true">XIAOMAN <span>✦</span><br>ALL RIGHT,<br>IN PLACE.</div>
+          </div>
+          <div class="tray-foot"><span>一步一步来。</span><span aria-hidden="true">↗</span></div>
+        </div>
+        <div class="board-bottom">
+          <span>数字按格数从小排到大，空格留在末尾。</span>
+          <span class="keyboard-note"><kbd>方向</kbd> 移动数字　<span aria-hidden="true">/</span>　<b>拖</b> 可以连推</span>
+        </div>
+      </div>
+
+      <aside class="control-column" aria-label="当前局信息">
+        <div class="control-heading"><h2>这一局</h2><span class="round-tag">ROUND <b id="round-number">01</b></span></div>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">用时<i class="stat-label-en">TIME</i></span><time class="stat-number mono" id="timer" datetime="PT0S">00:00</time><span class="stat-note" id="timer-note">动第一步后开始计时</span></div>
+          <div class="stat"><span class="stat-label">步数<i class="stat-label-en">STEPS</i></span><output class="stat-number mono" id="steps" for="board">0</output><span class="stat-note" id="step-note">每一格，算作一步</span></div>
+        </div>
+        <div class="primary-actions">
+          <button type="button" class="button button-secondary" id="undo" disabled><span aria-hidden="true">↶</span> 悔一步</button>
+          <button type="button" class="button button-primary" id="pause" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> <span id="pause-label">暂停</span></button>
+          <button type="button" class="quiet-button" id="restart">重新开局</button>
+        </div>
+        <div class="best" aria-labelledby="best-title">
+          <div class="best-title"><span class="tiny-seal" aria-hidden="true">小满</span><h3 id="best-title">这一格的「最好」</h3></div>
+          <div class="best-body">
+            <p><strong class="mono" id="best-steps">—</strong> <span>步</span></p>
+            <p class="best-time"><span>用时</span> <strong class="mono" id="best-time">—</strong></p>
+            <span class="best-badge" id="best-caption">等你留下第一笔</span>
+          </div>
+        </div>
+        <p class="local-status" id="local-status" aria-live="polite">残局已保存在这台设备上。</p>
+        <div class="sharing">
+          <button type="button" class="share-button" id="share" disabled><span aria-hidden="true">↗</span> <span id="share-label">完成一局，分享你的步数</span></button>
+          <p id="share-status" class="share-status" role="status">把这一小步，发给朋友看看。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="game-notes" aria-label="关于这小游戏">
+      <div class="howto" id="howto">
+        <header class="note-label"><span class="section-index">01</span><h2>新手也不用怕</h2><span class="label-tag">HOW TO PLAY</span></header>
+        <div class="steps">
+          <article><span class="step-index">A</span><div><h3>挪对那一块</h3><p>点一下和空格在同一行或列的数字。它会在空位处停下来，中间的数字也一起滑过去。</p></div></article>
+          <article><span class="step-index">B</span><div><h3>数字，按顺序排齐</h3><p>从左上角的 1 开始，逐行排好，最后一格留空就算完成。</p></div></article>
+          <article><span class="step-index">C</span><div><h3>走岔了，就退一步</h3><p>「悔一步」会连同用时一起返回上一步；重新开局则回到这一局最开始的排法。</p></div></article>
+        </div>
+        <button type="button" class="details-toggle" id="rules-toggle" aria-expanded="false" aria-controls="detailed-rules">看看更细的玩法和计分 <span aria-hidden="true">↓</span></button>
+        <div class="detailed-rules" id="detailed-rules" hidden>
+          <p>方向键表示数字的移动方向。比如空格在右边、数字在左边，按 <kbd>→</kbd> 就让数字朝空格滑。也可以在棋盘上朝空格的方向拖动，连续经过的几块会依次滑过去。</p>
+          <p><strong>一次连推几块，就计几步。</strong> 计时从第一次有效移动开始。暂停时不累计时间，切到后台时也不会自动跑表。两种棋盘分别保存最好成绩，先看步数，再在步数相同时看用时。刷新会恢复同一局、当前步数和已用时间，撤销历史也可恢复。</p>
+          <p>每次新局都有一组可用移动还原的排列。如果浏览器关闭了本地存储，仍然可以在当前页面玩，但离开后不能保留进度。</p>
+        </div>
+      </div>
+      <aside class="about-card">
+        <p class="about-kicker">A SMALL THING, WELL MADE</p>
+        <div class="big-stamp" aria-hidden="true"><span>慢</span><span>慢</span><span>来</span><span>。停</span></div>
+        <div><h2>给脑子<br>放个<span>小短假。</span></h2><p>不比速度，也不用登高分榜。挪几格，找回自己的节奏。</p></div>
+        <span class="about-arrow" aria-hidden="true">↘</span>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>小满 · 数字华容道</span><span>一台设备上的小小方格乐园 <i aria-hidden="true">✦</i> <a href="https://github.com/" id="source-link" rel="noopener">开源项目</a></span></footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-dismiss" id="dialog-dismiss" aria-label="关闭" autofocus>×</button>
+      <div class="dialog-kicker" id="dialog-kicker"></div>
+      <span class="dialog-stamp" id="dialog-stamp" aria-hidden="true">合</span>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <div class="dialog-stats" id="dialog-stats"></div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-primary" id="dialog-primary"></button>
+        <button type="button" class="button button-secondary" id="dialog-secondary"></button>
+      </div>
+    </div>
+  </dialog>
+  <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+  <noscript><p class="noscript">打开 JavaScript 后才能移动数字。本项目不需要登录，也没有第三方脚本。</p></noscript>
+</body>
+</html>

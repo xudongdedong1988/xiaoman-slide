@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17T08:26:42.895Z",
+  "url": "https://xiaoman-slide.xudongdedong.workers.dev/",
+  "versionId": "460899ce-5842-4a73-9c23-e8f1440a7af0",
+  "sourceHost": "xiaoman-slide.xudongdedong.workers.dev",
+  "sha256": {
+    "engine.js": "120120d8b8e1435c5fe0937c97a2a3cd69a46902eeffab4daa7a9021828bb62c",
+    "index.html": "6f56fcada56f7592f458806bc0ad0246fa26095d017298fb7f6802f9230d4e9c",
+    "persistence.js": "f50fb6c0da8f14b0b5c3f8dc1da63844851f54c4e97d8af6110e1f9bd2ababbe",
+    "public/favicon.svg": "0e20747345974e9fb5384ebe4cfc022317368d5f4221d17a5f979fe31864bd1d",
+    "src/app.js": "426fe95e1784eee228ceaaeb2cb976a1e43f18a3dd8414376038c7476a94e14d",
+    "styles.css": "0481bce7d0cb38238bf2c2c96d55f749e7b2c4cbd3cc20e66982f1fadfeed96b"
+  },
+  "browser": "Chrome/159.0.8154.108",
+  "checks": 15,
+  "verified": true
+}

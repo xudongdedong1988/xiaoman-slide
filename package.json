@@ -1,0 +1,17 @@
+{
+  "name": "xiaoman-slide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小满 · 数字华容道 — 打开就玩的静态解谜游戏",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:deployment": "node tests/deployed.mjs"
+  }
+}
