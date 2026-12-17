@@ -1,6 +1,6 @@
 # 小满 · 数字华容道｜交付记录
 
-记录日期：2026-12-17 · 工作区：`/Users/xudongchen/Desktop/GitHub项目`
+记录日期：2026-12-17 · 工作区：`/Users/xudongchen/Desktop/GitHub项目-华容道`
 
 ## 一句话状态
 
@@ -86,3 +86,11 @@ npm run test:deployment && node tests/anonymous.mjs
 授权前确实连续三轮检查都没有凭据（无 `GITHUB_TOKEN`/`GH_TOKEN`、无 `gh`、Git 无 HTTPS/SSH 登录，Chrome 桌面授权超时），所以当时无法完成；用户随后回复“可以继续”并处理了设备码 `71D7-67CB`，问题才被解除。相关发布辅助是 [scripts/publish-github.mjs](../scripts/publish-github.mjs)（`npm run publish:github`）。
 
 至此，规划、实现、测试、公开源码仓库和线上部署这条链路已经完整。
+
+
+## 6. 后续运营状态（2026-12-17，交付后更新）
+
+- 根据项目所有者的决定，本项目恢复为**公开正常运营**：GitHub 仓库 `xudongdedong1988/xiaoman-slide` 为 public，可提交 Issue 与 Pull Request，不再设为只读归档；Release `v1.0.0` 仍指向原标签 `213857e`。
+- 本地目录由 `~/Desktop/GitHub项目` 更名为 `~/Desktop/GitHub项目-华容道`；远端、提交历史、`v1.0.0` 标签、代码内容与线上地址均未改变。旧项目只是被整理和重命名，没有被删除或重写。
+- 线上站继续可用：<https://xiaoman-slide.xudongdedong.workers.dev/>。v1.0.0 的历史源码快照与校验保存在 `~/Desktop/GitHub项目-归档/`，仅作历史留档，不代表当前运营状态。
+- 「捏捏乐」是另一个独立项目（独立目录、仓库、Worker 与存储键）：<https://github.com/xudongdedong1988/nieniele>。
