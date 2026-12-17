@@ -42,6 +42,8 @@ npm run dev          # 本地静态服务，Ctrl+C 退出
 
 `npm run build` 会生成独立的 `dist/` 目录。`npm run test:deployment` 与 `tests/anonymous.mjs` 分别检查公网文件的散列一致性和匿名手机浏览器里的实际移动。
 
+拿到 GitHub 写入授权后，`npm run publish:github` 可创建公开仓库、推送、回填页脚链接并重新部署；令牌只从 `GITHUB_TOKEN` 环境变量读取。
+
 ## 目录
 
 ```text

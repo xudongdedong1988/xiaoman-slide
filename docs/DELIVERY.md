@@ -85,6 +85,8 @@ npm run test:deployment && node tests/anonymous.mjs
 
 **你可以怎么接上（任选其一）：**
 
+我另外把授权后的步骤写成 [scripts/publish-github.mjs](../scripts/publish-github.mjs)（`npm run publish:github`）。它只在环境变量里读取 `GITHUB_TOKEN`，通过 GitHub API 创建**公开**仓库、推送已验证的 `main`、写入 `.release/repository.txt`、重新构建并部署，不覆盖同名仓库，也不把令牌写进 remote URL 或任何文件。没有令牌时它只输出提示并以状态 2 退出，未改动仓库和站点。
+
 1. 在浏览器登录 GitHub 后告诉我“可以继续了”；我把本地 `main` 推到公开仓库 `xiaoman-slide`，再把线上页脚“开源项目”的链接替换为仓库地址并重新部署。
 2. 你也可以自己创建：GitHub → New repository → 名称 `xiaoman-slide` → **Public** → 不勾选 README。然后在这个目录运行下两行（把 `<你的用户名>` 换成 GitHub 用户名）：
 

@@ -12,6 +12,7 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test:browser": "node tests/browser.mjs",
-    "test:deployment": "node tests/deployed.mjs"
+    "test:deployment": "node tests/deployed.mjs",
+    "publish:github": "node scripts/publish-github.mjs"
   }
 }

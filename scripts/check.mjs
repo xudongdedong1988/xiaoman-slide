@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { SIZES, MOVES, createGame, perform, undo, freshBoard, lineMoves, solvable, solved } from '../engine.js';
 
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
-const assets=['engine.js','persistence.js','src/app.js','scripts/serve.mjs','scripts/build.mjs','tests/support.mjs','tests/browser.mjs'];
+const assets=['engine.js','persistence.js','src/app.js','scripts/serve.mjs','scripts/build.mjs','scripts/publish-github.mjs','tests/support.mjs','tests/browser.mjs'];
 for(const file of assets) {
   const result=spawnSync(process.execPath,['--check',resolve(root,file)],{encoding:'utf8'});
   assert.equal(result.status,0,`${file}: ${result.stderr}`);
