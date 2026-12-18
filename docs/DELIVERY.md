@@ -39,9 +39,9 @@
 | --- | --- | --- |
 | 规则、发牌、可解性、撤销、计时字符串、存档容错 | `npm test` | **10 / 10 通过**；日志在 [unit-tests.tap](evidence/unit-tests.tap)。含 1000 盘从目标盘合法走出的样本，以及对应发牌检查。 |
 | 静态引用、模块语法、方向边界 | `npm run check` | 通过：模块/页面引用完整，无外部运行依赖，无横向溢出样式，3/4 阶四向边界符合规则。 |
-| 真实浏览器玩法 | `npm run test:browser` | **15 项通过**；Chrome 159，1280 × 960、390 × 844、320 × 568。截图与 [browser-proof.json](screenshots/browser-proof.json)。 |
+| 真实浏览器玩法 | `npm run test:browser` | **15 项通过**；Chrome 159，1280 × 960、390 × 844、320 × 568。含 4×4 在桌面与 390px 手机均为 4 行 × 4 列的几何断言；截图与 [browser-proof.json](screenshots/browser-proof.json)。 |
 | 线上逐文件完整性 | `npm run test:deployment` | **6 个文件 HTTP 200、字节长度与 SHA-256 与本地 `dist` 一致**；见 [public-response.json](evidence/public-response.json)。 |
-| 不共用本机配置的匿名手机访客 | `node tests/anonymous.mjs` | 匿名临时 Chrome：加载、实际移动并计步、刷新后保留步数；见 [anonymous.json](evidence/anonymous.json)。 |
+| 不共用本机配置的匿名手机访客 | `node tests/anonymous.mjs` | 匿名临时 Chrome：加载、实际移动并计步、刷新后保留步数、切到 4×4 后为 4 行 × 4 列；见 [anonymous.json](evidence/anonymous.json)。 |
 | 线上首页 | 浏览器 UA `curl` | `200`，9588 字节，与本地首页逐字节相同；`/.DS_Store` 返回 404。 |
 
 浏览器验收经过的实际路径是：首页 → 点空格与所有当前非法方向不记步 → 一次合法方向键 → 计时超过 1 秒 → 暂停并等 1.2 秒（数字与步数不变）→ 继续 → 悔一步回开局 → 刷新 → 拖动一格 → 刷新 → 用 BFS 生成的走法一步一按解完 → 完成弹窗 → 复制分享 → 刷新后最好成绩还在 → 切换 4 × 4 → 暂停换回 3 × 3 → 回到 4 × 4 点一格 → 刷新 → 撤销 → 390 / 320 窄屏无横向溢出 → 全程 0 个脚本异常。
@@ -60,7 +60,7 @@
 
 - 静态构建：`npm run build` → 清理并生成 `dist/`（6 个文件）。
 - 托管：Cloudflare Workers 静态资源，Worker 名 **xiaoman-slide**，账户子域 xudongdedong（不需要后端 Worker）。
-- 命令：`wrangler deploy`；最近一次部署版本 ID `b4320772-b327-41f0-8346-f8ac9e021363`。
+- 命令：`wrangler deploy`；最近一次部署版本 ID `82e2f67e-3b36-4e13-83f0-09ed7f271f34`（2026-12-18，4×4 布局修复）。
 - 线上地址：[https://xiaoman-slide.xudongdedong.workers.dev/](https://xiaoman-slide.xudongdedong.workers.dev/)
 - 本地证据：[deployment.json](evidence/deployment.json)、[public-response.json](evidence/public-response.json)、[anonymous.json](evidence/anonymous.json)。
 - 隐私：站点不向后台发送游戏数据；没有统计、cookie、外链字体。`localStorage` 只在同源有效，清除本站数据会清掉残局与最好成绩。
@@ -94,3 +94,10 @@ npm run test:deployment && node tests/anonymous.mjs
 - 本地目录由 `~/Desktop/GitHub项目` 更名为 `~/Desktop/GitHub项目-华容道`；远端、提交历史、`v1.0.0` 标签、代码内容与线上地址均未改变。旧项目只是被整理和重命名，没有被删除或重写。
 - 线上站继续可用：<https://xiaoman-slide.xudongdedong.workers.dev/>。v1.0.0 的历史源码快照与校验保存在 `~/Desktop/GitHub项目-归档/`，仅作历史留档，不代表当前运营状态。
 - 「捏捏乐」是另一个独立项目（独立目录、仓库、Worker 与存储键）：<https://github.com/xudongdedong1988/nieniele>。
+
+## 7. 4×4 布局错误修复（2026-12-18）
+
+- **现象：** 切到 4×4 后，16 个格子仍按 3 列排，15 个数字看上去是 3×5，空格落到第 6 行。
+- **根因：** `styles.css` 的 `.board` 固定 3 列，`.board.size-4` 只覆盖了间距与内边距，漏了四列轨道。
+- **修复：** 在 `.board.size-4` 明确设置 `grid-template-columns: repeat(4, minmax(0, 1fr))`；3×3 的规则保持不变。
+- **防回归：** `tests/browser.mjs` 现在按格子的实际包围盒统计行列，要求桌面与 390px 手机上的 4×4 都是 16 格、4 行、4 列；`tests/anonymous.mjs` 也在线上匿名手机浏览器中检查这一点。截图 [4×4](screenshots/four-by-four.png) 与 [浏览器证据](screenshots/browser-proof.json) 已更新。

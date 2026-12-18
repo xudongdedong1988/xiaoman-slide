@@ -20,6 +20,7 @@ const evaluated=async expression=>{
   return result.result.value;
 };
 const state=()=>evaluated(`({board:[...document.getElementById('board').children].map(e=>+e.dataset.value),steps:+document.getElementById('steps').textContent,title:document.title,size:document.getElementById('board').className,best:document.getElementById('best-steps').textContent})`);
+const boardLayout=()=>evaluated(`(()=>{const tiles=[...document.querySelectorAll('#board > .tile')];const rects=tiles.map(tile=>tile.getBoundingClientRect());const count=values=>{let n=0,last=-Infinity;for(const value of [...values].sort((a,b)=>a-b))if(value-last>2){n++;last=value;}return n;};return {tiles:tiles.length,rows:count(rects.map(r=>r.top)),columns:count(rects.map(r=>r.left))};})()`);
 async function navigate(){
   await call('Page.navigate',{url:site});
   for(let i=0;i<60;i++){try{if(await evaluated(`document.readyState==='complete'&&document.getElementById('board')?.children.length===9`))break;}catch{}await sleep(100);}
@@ -42,6 +43,11 @@ try {
   for(let i=0;i<50;i++){try{if(await evaluated(`document.readyState==='complete'&&document.getElementById('steps')?.textContent==='1'`))break;}catch{}await sleep(100);}
   assert.deepEqual((await state()).board,after.board);assert.equal((await state()).steps,1);
   results.push({check:'公网域名下刷新后保留进度',steps:1});
+  await evaluated(`document.querySelector('.size-button[data-size="4"]').click()`);await sleep(120);
+  const layout=await boardLayout();
+  assert.equal((await state()).size.startsWith('board size-4'),true);
+  assert.deepEqual(layout,{tiles:16,rows:4,columns:4},'公网 4×4 应为 4 行 × 4 列');
+  results.push({check:'公网手机浏览器切到 4×4 后为 4 行 × 4 列',layout});
   assert.deepEqual(errors,[]);
   console.log(results.map(r=>`${r.check}`).join('\n'));
   await writeFile('docs/evidence/anonymous.json',JSON.stringify({url:site,date:new Date().toISOString(),checks:results,errors},null,2)+'\n');

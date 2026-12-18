@@ -1,20 +1,20 @@
 {
   "url": "https://xiaoman-slide.xudongdedong.workers.dev/",
-  "date": "2026-12-17T08:42:42.686Z",
+  "date": "2026-12-18T00:03:46.180Z",
   "checks": [
     {
       "check": "公网匿名手机浏览器加载完整界面",
       "detail": {
         "board": [
-          6,
-          5,
-          0,
-          3,
-          1,
-          7,
-          2,
+          4,
           8,
-          4
+          5,
+          2,
+          7,
+          6,
+          1,
+          3,
+          0
         ],
         "steps": 0,
         "title": "小满 · 数字华容道",
@@ -29,6 +29,14 @@
     {
       "check": "公网域名下刷新后保留进度",
       "steps": 1
+    },
+    {
+      "check": "公网手机浏览器切到 4×4 后为 4 行 × 4 列",
+      "layout": {
+        "tiles": 16,
+        "rows": 4,
+        "columns": 4
+      }
     }
   ],
   "errors": []

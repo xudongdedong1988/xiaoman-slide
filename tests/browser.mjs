@@ -50,6 +50,7 @@ async function evaluate(expression) {
 const text=id=>evaluate(`document.getElementById(${JSON.stringify(id)}).textContent`);
 const click=id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
 const gameState=()=>evaluate(`(()=>{const b=[...document.getElementById('board').children].map(x=>Number(x.dataset.value));return {board:b,step:Number(document.getElementById('steps').textContent),time:document.getElementById('timer').textContent,size:document.getElementById('board').className,undo:!document.getElementById('undo').disabled,share:!document.getElementById('share').disabled,best:document.getElementById('best-steps').textContent};})()`);
+const boardLayout=()=>evaluate(`(()=>{const tiles=[...document.querySelectorAll('#board > .tile')];const rects=tiles.map(tile=>tile.getBoundingClientRect());const count=values=>{let n=0,last=-Infinity;for(const value of [...values].sort((a,b)=>a-b))if(value-last>2){n++;last=value;}return n;};return {tiles:tiles.length,rows:count(rects.map(r=>r.top)),columns:count(rects.map(r=>r.left))};})()`);
 const key=async (k)=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key:k});await call('Input.dispatchKeyEvent',{type:'keyUp',key:k});};
 const point=async selector=>{const {x,y}=await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};})()`);return [x,y];};
 const tap=async selector=>{const [x,y]=await point(selector);await call('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});};
@@ -140,7 +141,8 @@ try {
   note('完成分享','系统剪贴板可读到步数、用时与可访问链接');await navigate();assert.equal((await gameState()).best,String(expectedSteps));
   note('本机最好成绩重开保持','已完成的记录重载后仍为 '+expectedSteps+' 步');
   await tap('.size-button[data-size="4"]');let four=await gameState();assert.equal(four.size.startsWith('board size-4'),true);assert.equal(four.step,0);assert.equal(four.best,'—');
-  await shot('four-by-four');note('切换 4×4','新尺寸重新计步；独立成绩槽为空');
+  assert.deepEqual(await boardLayout(),{tiles:16,rows:4,columns:4},'4×4 应排成 4 行 × 4 列');
+  await shot('four-by-four');note('切换 4×4','16 格排成 4 行 × 4 列；新尺寸重新计步；独立成绩槽为空');
   await click('rules-toggle');assert.ok((await evaluate('document.getElementById("detailed-rules").hidden'))===false);
   await click('pause');await shot('pause');await click('dialog-secondary');four=await gameState();assert.equal(four.size.startsWith('board size-3'),true);assert.equal(four.step,0);assert.equal(four.best,String(expectedSteps));
   note('暂停后换尺寸','保留 3×3 最好成绩，切换后回到 3×3 新局');
@@ -153,7 +155,8 @@ try {
   note('4×4 真实刷新与悔棋','已保存用时、步数及撤销栈；未完成不会写入成绩');
   await viewport(390,844,true);await navigate();await evaluate('scrollTo(0,0)');await shot('mobile');
   const phone=await evaluate('({over:document.documentElement.scrollWidth>innerWidth,boxes:[...document.querySelectorAll("#board,.size-button,.primary-actions,#pause,#undo,#restart")].every(e=>{const r=e.getBoundingClientRect();return r.x>=0&&r.right<=innerWidth}),board:document.getElementById("board").getBoundingClientRect().width})');
-  assert.equal(phone.over,false);assert.equal(phone.boxes,true);note('390px 手机视口','无横向溢出，棋盘、尺寸切换和主按钮都在屏幕内');
+  assert.equal(phone.over,false);assert.equal(phone.boxes,true);assert.deepEqual(await boardLayout(),{tiles:16,rows:4,columns:4},'手机上 4×4 仍应为 4 行 × 4 列');
+  note('390px 手机视口','4×4 仍为 4 行 × 4 列；无横向溢出，棋盘、尺寸切换和主按钮都在屏幕内');
   await viewport(320,568,true);await navigate();assert.equal(await evaluate('document.documentElement.scrollWidth>innerWidth'),false);assert.ok((await evaluate('document.getElementById("pause").getBoundingClientRect().right'))<=320);
   note('320px 紧凑视口','无溢出或裁切，达到实拍检查的极限尺寸');
   assert.deepEqual(rejected,[],'真实浏览器没有脚本错误');
